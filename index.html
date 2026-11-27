@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kian Castillo's personal website - a digital representation of me.">
+    <title>Kian Castillo | Personal Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================
+   Kian Castillo | Personal Portfolio  -  style.css
+   One stylesheet for every page. Sections:
+   1. Variables  2. Reset/Base  3. Header + Nav  4. Hero
+   5. Layout/Cards  6. Page-specific  7. Forms  8. Footer
+   9. Responsive (media queries)
+   ========================================================== */
+        /* ---------- 1. VARIABLES ---------- */
+        
+         :root {
+            --bg-1: #1a1a2e;
+            --bg-2: #16213e;
+            --bg-3: #0f3460;
+            --card: rgba(255, 255, 255, 0.06);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --accent: #e94560;
+            --accent-soft: rgba(233, 69, 96, 0.18);
+            --text: #f5f5f5;
+            --muted: #b8bfd6;
+            --radius: 18px;
+            --radius-sm: 10px;
+        }
+        /* ---------- 2. RESET / BASE ---------- */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: linear-gradient(180deg, var(--bg-1), var(--bg-2), var(--bg-3));
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        main {
+            flex: 1;
+        }
+        
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        
+        a {
+            color: var(--accent);
+        }
+        
+        ul,
+        ol {
+            padding-left: 1.3rem;
+        }
+        
+        li {
+            margin-bottom: 0.4rem;
+        }
+        
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            line-height: 1.15;
+        }
+        
+        h2 {
+            font-size: 1.9rem;
+            margin-bottom: 1.4rem;
+        }
+        
+        h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.4rem;
+        }
+        
+        p {
+            color: var(--muted);
+        }
+        
+         :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+        /* ---------- 3. HEADER + NAVIGATION ---------- */
+        
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 15, 35, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .header-inner {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        
+        .brand span {
+            color: var(--accent);
+        }
+        
+        .main-nav {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .main-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 50px;
+            transition: background 0.25s, color 0.25s;
+        }
+        
+        .main-nav a:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        /* Hamburger menu (pure CSS checkbox technique, no JavaScript) */
+        
+        .nav-toggle {
+            display: none;
+        }
+        
+        .burger {
+            display: none;
+            font-size: 1.7rem;
+            cursor: pointer;
+            user-select: none;
+            padding: 0 6px;
+        }
+        /* ---------- 4. HERO (home page) ---------- */
+        
+        .hero {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 80px 24px 60px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .hero .greeting {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .hero h1 {
+            margin: 6px 0 14px;
+        }
+        
+        .hero .tagline {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--text);
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+            margin: 18px 0;
+        }
+        
+        .hero .intro {
+            font-size: 1.05rem;
+            max-width: 560px;
+        }
+        
+        .hero-photo {
+            width: min(340px, 100%);
+            aspect-ratio: 1 / 1;
+            justify-self: center;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 6px solid var(--accent);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+        
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .hero-photo:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 0 0 55px var(--accent);
+        }
+        
+        .btn-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 26px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 13px 32px;
+            border-radius: 50px;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: transform 0.25s, background 0.25s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px) scale(1.04);
+        }
+        
+        .btn.outline {
+            background: transparent;
+            color: var(--text);
+        }
+        
+        .btn.outline:hover {
+            background: var(--accent);
+        }
+        /* ---------- 5. LAYOUT + CARDS ---------- */
+        
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        
+        .page-title {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 56px 24px 0;
+        }
+        
+        .page-title h1 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+        }
+        
+        .page-title p {
+            max-width: 640px;
+            margin-top: 8px;
+            font-size: 1.05rem;
+        }
+        
+        .page-title .bar {
+            width: 70px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 5px;
+            margin-top: 16px;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+        
+        .grid.cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .grid.cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 26px;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        a.card {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+        
+        .card .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .card h3 {
+            color: var(--text);
+        }
+        
+        .card .more {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        
+        .quote-strip {
+            text-align: center;
+            padding: 50px 24px;
+            background: var(--accent-soft);
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .quote-strip blockquote {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--text);
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        
+        .quote-strip cite {
+            display: block;
+            margin-top: 10px;
+            color: var(--muted);
+            font-style: normal;
+            font-size: 0.9rem;
+        }
+        /* ---------- 6. PAGE-SPECIFIC ---------- */
+        /* About: profile header like a social-media profile */
+        
+        .profile-cover {
+            height: 240px;
+            border-radius: var(--radius);
+            background: linear-gradient(120deg, var(--accent), var(--bg-3));
+            position: relative;
+        }
+        
+        .profile-head {
+            display: flex;
+            align-items: flex-end;
+            gap: 24px;
+            padding: 0 30px;
+            margin-top: -70px;
+            flex-wrap: wrap;
+        }
+        
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--bg-2);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .avatar img {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .profile-head h2 {
+            margin: 0;
+        }
+        
+        .profile-head p {
+            margin-bottom: 8px;
+        }
+        
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .info-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--muted);
+        }
+        
+        .info-list strong {
+            color: var(--text);
+            display: inline-block;
+            min-width: 130px;
+        }
+        
+        .timeline {
+            border-left: 3px solid var(--accent);
+            padding-left: 24px;
+            margin-left: 8px;
+        }
+        
+        .timeline .item {
+            position: relative;
+            margin-bottom: 26px;
+        }
+        
+        .timeline .item::before {
+            content: "";
+            position: absolute;
+            left: -33px;
+            top: 6px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg-2);
+        }
+        
+        .timeline .when {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        /* Fun facts: details/summary = click to expand, no JavaScript */
+        
+        details {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            padding: 14px 20px;
+            margin-bottom: 12px;
+            transition: border-color 0.3s;
+        }
+        
+        details:hover,
+        details[open] {
+            border-color: var(--accent);
+        }
+        
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            list-style: none;
+        }
+        
+        summary::before {
+            content: "＋  ";
+            color: var(--accent);
+        }
+        
+        details[open] summary::before {
+            content: "－  ";
+        }
+        
+        details p {
+            margin-top: 10px;
+        }
+        /* Hobbies: image cards */
+        
+        .hobby-card {
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        .hobby-card img {
+            width: 100%;
+            height: 210px;
+            transition: transform 0.5s;
+        }
+        
+        .hobby-card:hover img {
+            transform: scale(1.08);
+        }
+        
+        .hobby-card .body {
+            padding: 22px;
+        }
+        
+        .img-frame {
+            overflow: hidden;
+        }
+        /* Tables */
+        
+        .table-wrap {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        
+        th,
+        td {
+            padding: 14px 18px;
+            text-align: left;
+            border: 1px solid var(--card-border);
+        }
+        
+        th {
+            background: var(--accent);
+            color: #fff;
+        }
+        
+        tbody tr:hover {
+            background: var(--accent-soft);
+        }
+        
+        td {
+            color: var(--muted);
+        }
+        /* Gallery + CSS-only lightbox using :target */
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+        
+        .photo {
+            margin: 0;
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .photo:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+        }
+        
+        .photo a {
+            display: block;
+            overflow: hidden;
+        }
+        
+        .photo img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            transition: transform 0.5s;
+        }
+        
+        .photo:hover img {
+            transform: scale(1.08);
+        }
+        
+        .photo figcaption {
+            padding: 14px 18px;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+        
+        .photo figcaption strong {
+            display: block;
+            color: var(--text);
+        }
+        
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.88);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 24px;
+            text-align: center;
+        }
+        
+        .lightbox:target {
+            display: flex;
+        }
+        
+        .lightbox img {
+            max-height: 72vh;
+            width: auto;
+            max-width: 100%;
+            border-radius: var(--radius-sm);
+            animation: zoom 0.3s ease;
+        }
+        
+        .lightbox p {
+            margin: 14px 0;
+            color: var(--text);
+            max-width: 640px;
+        }
+        
+        .lightbox .close {
+            color: #fff;
+            background: var(--accent);
+            padding: 9px 26px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        @keyframes zoom {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        /* Favorites */
+        
+        .fav-label {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .fav-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        .swatches {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        
+        .swatches span {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid var(--card-border);
+            transition: transform 0.25s;
+        }
+        
+        .swatches span:hover {
+            transform: scale(1.3);
+        }
+        /* Dreams: checkable bucket list (checkbox = no JavaScript) */
+        
+        .bucket {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .bucket li {
+            margin-bottom: 12px;
+        }
+        
+        .bucket label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            cursor: pointer;
+            color: var(--muted);
+            transition: border-color 0.3s;
+        }
+        
+        .bucket label:hover {
+            border-color: var(--accent);
+        }
+        
+        .bucket input {
+            accent-color: var(--accent);
+            width: 20px;
+            height: 20px;
+        }
+        
+        .bucket input:checked+span {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        
+        .future-self {
+            background: linear-gradient(120deg, var(--accent-soft), rgba(15, 52, 96, 0.5));
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 34px;
+        }
+        
+        .future-self p {
+            color: var(--text);
+            font-size: 1.1rem;
+        }
+        /* ---------- 7. FORMS ---------- */
+        
+        .form-card {
+            max-width: 640px;
+        }
+        
+        .form-row {
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+            font-size: 0.95rem;
+            padding: 13px 16px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--card-border);
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--text);
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-soft);
+        }
+        
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        
+        select option {
+            background: var(--bg-1);
+        }
+        
+        .note {
+            font-size: 0.82rem;
+            margin-top: 12px;
+        }
+        
+        .contact-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .contact-links li {
+            margin-bottom: 14px;
+        }
+        
+        .contact-links a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+        
+        .contact-links a:hover {
+            transform: translateX(8px);
+            border-color: var(--accent);
+        }
+        /* ---------- 8. FOOTER ---------- */
+        
+        .site-footer {
+            margin-top: 60px;
+            padding: 34px 24px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.35);
+            border-top: 1px solid var(--card-border);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.25s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .site-footer p {
+            font-size: 0.85rem;
+        }
+        /* ---------- 9. RESPONSIVE ---------- */
+        
+        @media (max-width: 960px) {
+            .grid.cols-3,
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .burger {
+                display: block;
+            }
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(15, 15, 35, 0.97);
+                padding: 12px 24px 20px;
+                border-bottom: 1px solid var(--card-border);
+            }
+            .nav-toggle:checked~.main-nav {
+                display: flex;
+            }
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 50px;
+            }
+            .hero .intro {
+                margin: 0 auto;
+            }
+            .hero .tagline {
+                text-align: left;
+            }
+            .btn-row {
+                justify-content: center;
+            }
+            .hero-photo {
+                order: -1;
+                width: 240px;
+            }
+            .grid.cols-3,
+            .grid.cols-2,
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            .profile-head {
+                justify-content: center;
+                text-align: center;
+                padding: 0;
+            }
+            .info-list strong {
+                display: block;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        /* ==========================================================
+   SINGLE-FILE "MULTI-PAGE" SYSTEM (CSS only, no JavaScript)
+   Each <section class="page"> is one page. Clicking a link like
+   href="#about" makes that section the :target, so only it shows.
+   If nothing is targeted, the Home page shows.
+   ========================================================== */
+        
+        html {
+            scroll-padding-top: 70px;
+        }
+        
+        .page {
+            display: none;
+            scroll-margin-top: 70px;
+        }
+        
+        .page:target,
+        .page:has(.lightbox:target) {
+            display: block;
+        }
+        
+        main:not(:has(.page:target, .lightbox:target)) #home {
+            display: block;
+        }
+        /* highlight the current page in the menu */
+        
+        .main-nav a.active {
+            background: transparent;
+            color: var(--text);
+        }
+        
+        body:not(:has(.page:target, .lightbox:target)) .main-nav a[href="#home"],
+        body:has(#about:target) .main-nav a[href="#about"],
+        body:has(#hobbies:target) .main-nav a[href="#hobbies"],
+        body:has(#gallery:target) .main-nav a[href="#gallery"],
+        body:has(.lightbox:target) .main-nav a[href="#gallery"],
+        body:has(#favorites:target) .main-nav a[href="#favorites"],
+        body:has(#dreams:target) .main-nav a[href="#dreams"],
+        body:has(#contact:target) .main-nav a[href="#contact"] {
+            background: var(--accent) !important;
+            color: #fff !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#home">KIAN<span>.</span></a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+            <label for="nav-toggle" class="burger">&#9776;</label>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#hobbies">Hobbies</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#favorites">Favorites</a>
+                <a href="#dreams">Dreams</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ============ PAGE: HOME ============ -->
+        <section class="page" id="home">
+            <section class="hero">
+                <div>
+                    <p class="greeting">Welcome to My Personal Website!</p>
+                    <h1>Hello, I'm<br>Kian Castillo</h1>
+                    <p class="tagline">Play hard, study harder, and never stop dreaming.</p>
+                    <!-- EDIT: your own motto -->
+                    <p class="intro">A student, dreamer, and individual who enjoys exploring new things, playing sports, and gaming. This website is a digital representation of who I am.</p>
+                    <div class="btn-row">
+                        <a class="btn" href="#about">Discover More</a>
+                        <a class="btn outline" href="#contact">Contact Me</a>
+                    </div>
+                </div>
+                <div class="hero-photo">
+                    <img src="Profile.jpg" alt="Kian Castillo profile photo">
+                </div>
+            </section>
+
+            <section class="container">
+                <h2>Explore my world</h2>
+                <div class="grid cols-3">
+                    <a class="card" href="#about">
+                        <div class="icon">&#128100;</div>
+                        <h3>About Me</h3>
+                        <p>Where I come from, where I study, and a few facts you won't find anywhere else.</p><span class="more">Read my story &rsaquo;</span></a>
+                    <a class="card" href="#hobbies">
+                        <div class="icon">&#127939;</div>
+                        <h3>Hobbies &amp; Interests</h3>
+                        <p>Jogging, basketball, and online games: how I spend my free time.</p><span class="more">See what I enjoy &rsaquo;</span></a>
+                    <a class="card" href="#gallery">
+                        <div class="icon">&#128247;</div>
+                        <h3>Gallery</h3>
+                        <p>Photos from the moments that mean the most to me.</p><span class="more">Browse photos &rsaquo;</span></a>
+                    <a class="card" href="#favorites">
+                        <div class="icon">&#11088;</div>
+                        <h3>My Favorites</h3>
+                        <p>Food, music, movies, places, and more.</p><span class="more">Check my picks &rsaquo;</span></a>
+                    <a class="card" href="#dreams">
+                        <div class="icon">&#127775;</div>
+                        <h3>Dreams &amp; Bucket List</h3>
+                        <p>My goals, the places I want to see, and the person I want to become.</p><span class="more">Peek into my future &rsaquo;</span></a>
+                    <a class="card" href="#contact">
+                        <div class="icon">&#9993;&#65039;</div>
+                        <h3>Contact Me</h3>
+                        <p>Say hello through email, social media, or the contact form.</p><span class="more">Get in touch &rsaquo;</span></a>
+                </div>
+            </section>
+
+            <section class="quote-strip">
+                <blockquote>&ldquo;Success is the sum of small efforts, repeated day in and day out.&rdquo;</blockquote>
+                <cite>Robert Collier</cite>
+            </section>
+        </section>
+
+        <!-- ============ PAGE: ABOUT ============ -->
+        <section class="page" id="about">
+            <section class="container">
+
+
+
+
+                </div>
+
+                <div class="avatar">
+                    <img src="Profile.jpg" alt="Kian Castillo">
+                </div>
+
+                <div>
+                    <h2>Kian Castillo</h2>
+                    <p>Student &bull; College of Computer Studies, LSPU</p>
+                </div>
+
+            </section>
+        </section>
+        <style>
+            .profile-cover {
+                width: 100%;
+                height: 197px;
+                overflow: hidden;
+                border-radius: 15px;
+                background: #26385e;
+                border-bottom: 5px solid #ed405f;
+                margin-bottom: 6px;
+            }
+            
+            .profile-cover img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                display: block;
+            }
+            
+            .avatar {
+                width: 200px;
+                height: 200px;
+                margin: 5px 0 10px 5px;
+            }
+            
+            .avatar img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 3px solid #25385c;
+            }
+        </style>
+
+        <section class="page" id="about">
+            <section class="container">
+
+                <div class="profile-cover">
+                    <img src="Cover(1).jpg" alt="Black Clover Cover">
+                </div>
+
+                <div class="avatar">
+                    <img src="Profile.jpg" alt="Kian Castillo">
+                </div>
+
+                <div>
+                    <h2>Kian Castillo</h2>
+                    <p>Student &bull; College of Computer Studies, LSPU</p>
+                </div>
+
+            </section>
+        </section>
+
+        <section class="container grid cols-2">
+            <article class="card">
+                <h2>The Basics</h2>
+                <ul class="info-list">
+                    <li><strong>Preferred name</strong> Kian</li>
+                    <li><strong>Hometown</strong>Brgy Buboy, Nagcarlan, Laguna, Philippines</li>
+                    <!-- EDIT: your exact hometown -->
+                    <li><strong>Currently</strong> College student</li>
+                    <li><strong>Loves</strong> Sports, gaming, and learning new things</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2>My Education</h2>
+                <div class="timeline">
+                    <div class="item"><span class="when">Elementary</span>
+                        <h3>Plaridel Elementary School</h3>
+                        <p>Where I first learned to love learning.</p>
+                    </div>
+                    <!-- EDIT -->
+                    <div class="item"><span class="when">High School</span>
+                        <h3>Plaridel Integrated National High School</h3>
+                        <p>Where I found my passion for sports and technology.</p>
+                    </div>
+                    <!-- EDIT -->
+                    <div class="item"><span class="when">College &ndash; Present</span>
+                        <h3>Laguna State Polytechnic University</h3>
+                        <p>College of Computer Studies, where I'm learning how to build things with code.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="container">
+            <h2>My Background</h2>
+            <article class="card">
+                <p>I'm a student who believes that every mistake is a lesson in disguise. Growing up, I was drawn to sports and games because they taught me teamwork, patience, and how to get back up after losing. Today, I'm applying the same mindset to
+                    my studies in IT, one project at a time.</p>
+                <!-- EDIT: tell your own story -->
+            </article>
+        </section>
+
+        <section class="container">
+            <h2>Fun Facts About Me <small style="font-size:.9rem;color:var(--muted)">(click to open)</small></h2>
+            <details>
+                <summary>I like to start my day with a run</summary>
+                <p>Jogging clears my head before a long day of classes and coding.</p>
+            </details>
+            <details>
+                <summary>Basketball is my favorite way to compete</summary>
+                <p>I enjoy the pace of the game and the way it keeps improving my skills.</p>
+            </details>
+            <details>
+                <summary>I learn teamwork from online games</summary>
+                <p>Co-op games taught me strategy, communication, and trusting my teammates.</p>
+            </details>
+            <!-- EDIT: replace with your own facts -->
+        </section>
+        </section>
+
+        <!-- ============ PAGE: HOBBIES ============ -->
+        <section class="page" id="hobbies">
+            <section class="page-title">
+                <h1>My Hobbies &amp; Interests</h1>
+                <p>The things I do when I'm not studying, and the reasons I love them.</p>
+                <div class="bar"></div>
+            </section>
+
+            <section class="container">
+                <div class="grid cols-3">
+                    <article class="card hobby-card">
+                        <div class="img-frame"><img src="Jogging.jpg" alt="Jogging outdoors"></div>
+                        <div class="body">
+                            <h3>&#127939; Jogging</h3>
+                            <p>I enjoy jogging to stay active and healthy. It's my reset button for body and mind.</p>
+                        </div>
+                    </article>
+                    <article class="card hobby-card">
+                        <div class="img-frame"><img src="Basketball.jpg" alt="Playing basketball"></div>
+                        <div class="body">
+                            <h3>&#127936; Basketball</h3>
+                            <p>I love playing basketball and improving my skills, one game at a time.</p>
+                        </div>
+                    </article>
+                    <article class="card hobby-card">
+                        <div class="img-frame"><img src="Ml.jpg" alt="Playing online games"></div>
+                        <div class="body">
+                            <h3>&#127918; Online Games</h3>
+                            <p>I enjoy online games during my free time. They sharpen my strategy and teamwork.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="container">
+                <h2>Other things I enjoy</h2>
+                <ul class="grid cols-3" style="list-style:none;padding:0">
+                    <li class="card">
+                        <h3>&#127925; Music</h3>
+                        <p>Music helps me focus while studying and coding.</p>
+                    </li>
+                    <li class="card">
+                        <h3>&#127829; Food</h3>
+                        <p>Trying new dishes with family and friends.</p>
+                    </li>
+                    <li class="card">
+                        <h3>&#127956;&#65039; Outdoors</h3>
+                        <p>Exploring new places whenever I get the chance.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="container">
+                <h2>My typical week</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Activity</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Monday &ndash; Friday</td>
+                                <td>Morning jog before classes</td>
+                                <td>5:30 AM</td>
+                            </tr>
+                            <tr>
+                                <td>Wednesday</td>
+                                <td>Basketball with friends</td>
+                                <td>4:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Saturday</td>
+                                <td>Online games with my squad</td>
+                                <td>Evening</td>
+                            </tr>
+                            <tr>
+                                <td>Sunday</td>
+                                <td>Rest, family, and school work</td>
+                                <td>All day</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- EDIT: use your real schedule -->
+            </section>
+        </section>
+
+        <!-- ============ PAGE: GALLERY ============ -->
+        <section class="page" id="gallery">
+            <section class="page-title">
+                <h1>My Gallery</h1>
+                <p>Moments that shaped me. Click any photo to view it larger.</p>
+                <div class="bar"></div>
+            </section>
+
+            <section class="container">
+                <div class="gallery">
+                    <figure class="photo">
+                        <a href="#g1"><img src="Childhood.jpg" alt="Childhood Days"></a>
+                        <figcaption><strong>Childhood Days</strong>A childhood memory that shows where my curiosity started.</figcaption>
+                    </figure>
+                    <figure class="photo">
+                        <a href="#g2"><img src="family.jpg" alt="Family Time"></a>
+                        <figcaption><strong>Family Time</strong>Family gatherings are where I recharge and feel most at home.</figcaption>
+                    </figure>
+                    <figure class="photo">
+                        <a href="#g3"><img src="Basketball.jpg" alt="Game Day"></a>
+                        <figcaption><strong>Game Day</strong>A basketball game with my friends: winning or losing, we had fun.</figcaption>
+                    </figure>
+                    <figure class="photo">
+                        <a href="#g4"><img src="Schoolevent.jpg" alt="School Event"></a>
+                        <figcaption><strong>School Event</strong>A school activity that taught me teamwork and leadership.</figcaption>
+                    </figure>
+                    <figure class="photo">
+                        <a href="#g5"><img src="Nature.jpg" alt="Trip Adventure"></a>
+                        <figcaption><strong>Trip Adventure</strong>A trip that reminded me how big and beautiful the world is.</figcaption>
+                    </figure>
+                    <figure class="photo">
+                        <a href="#g6"><img src="Celebration.jpg" alt="Celebration"></a>
+                        <figcaption><strong>Celebration</strong>A celebration with the people who support me the most.</figcaption>
+                    </figure>
+                </div>
+            </section>
+            <div class="lightbox" id="g1">
+                <img src="Childhood.jpg" alt="Childhood Days">
+                <p><strong>Childhood Days</strong><br>A childhood memory that shows where my curiosity started.</p>
+                <a class="close" href="#gallery">Close</a>
+            </div>
+            <div class="lightbox" id="g2">
+                <img src="family.jpg" alt="Family Time">
+                <p><strong>Family Time</strong><br>Family gatherings are where I recharge and feel most at home.</p>
+                <a class="close" href="#gallery">Close</a>
+            </div>
+            <div class="lightbox" id="g3">
+                <img src="Basketball.jpg" alt="Game Day">
+                <p><strong>Game Day</strong><br>A basketball game with my friends: winning or losing, we had fun.</p>
+                <a class="close" href="#gallery">Close</a>
+            </div>
+            <div class="lightbox" id="g4">
+                <img src="Schoolevent.jpg" alt="School Event">
+                <p><strong>School Event</strong><br>A school activity that taught me teamwork and leadership.</p>
+                <a class="close" href="#gallery">Close</a>
+            </div>
+            <div class="lightbox" id="g5">
+                <img src="Nature.jpg" alt="Trip Adventure">
+                <p><strong>Trip Adventure</strong><br>A trip that reminded me how big and beautiful the world is.</p>
+                <a class="close" href="#gallery">Close</a>
+            </div>
+            <div class="lightbox" id="g6">
+                <img src="Celebration.jpg" alt="Celebration">
+                <p><strong>Celebration</strong><br>A celebration with the people who support me the most.</p>
+                <a class="close" href="#gallery">Close</a>
+            </div>
+
+        </section>
+
+        <!-- ============ PAGE: FAVORITES ============ -->
+        <section class="page" id="favorites">
+            <section class="page-title">
+                <h1>My Favorites</h1>
+                <p>A quick look at the things I enjoy most.</p>
+                <div class="bar"></div>
+            </section>
+
+            <section class="container">
+                <div class="grid cols-3">
+                    <article class="card">
+                        <p class="fav-label">Favorite food</p>
+                        <p class="fav-value">Chicken Adobo</p>
+                        <p>Simple, savory, and always tastes like home.</p>
+                    </article>
+                    <article class="card">
+                        <p class="fav-label">Favorite drink</p>
+                        <p class="fav-value">Iced Milk Tea</p>
+                        <p>My go-to after a long day.</p>
+                    </article>
+                    <article class="card">
+                        <p class="fav-label">Favorite music</p>
+                        <p class="fav-value">Pop &amp; Hip-Hop</p>
+                        <p>Perfect for workouts and focus time.</p>
+                    </article>
+                    <article class="card">
+                        <p class="fav-label">Favorite movie</p>
+                        <p class="fav-value">Your favorite movie</p>
+                        <p>Why it's special to me.</p>
+                    </article>
+                    <article class="card">
+                        <p class="fav-label">Favorite place</p>
+                        <p class="fav-value">The basketball court</p>
+                        <p>Where I feel most alive.</p>
+                    </article>
+                    <article class="card">
+                        <p class="fav-label">Favorite colors</p>
+                        <p class="fav-value">Red &amp; Navy</p>
+                        <div class="swatches"><span style="background:#e94560"></span><span style="background:#0f3460"></span><span style="background:#1a1a2e"></span></div>
+                    </article>
+                </div>
+                <!-- EDIT: replace with your real favorites -->
+            </section>
+
+            <section class="container grid cols-2">
+                <article>
+                    <h2>Top 3 games right now</h2>
+                    <ol>
+                        <li>Game number one</li>
+                        <li>Game number two</li>
+                        <li>Game number three</li>
+                    </ol>
+                </article>
+                <article>
+                    <h2>Favorites at a glance</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Pick</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Sport</td>
+                                    <td>Basketball</td>
+                                </tr>
+                                <tr>
+                                    <td>Exercise</td>
+                                    <td>Jogging</td>
+                                </tr>
+                                <tr>
+                                    <td>Pastime</td>
+                                    <td>Online games</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section class="quote-strip">
+                <blockquote>&ldquo;It always seems impossible until it's done.&rdquo;</blockquote>
+                <cite>Nelson Mandela</cite>
+            </section>
+        </section>
+
+        <!-- ============ PAGE: DREAMS ============ -->
+        <section class="page" id="dreams">
+            <section class="page-title">
+                <h1>My Dreams &amp; Bucket List</h1>
+                <p>Where I'm headed, and everything I want to experience along the way.</p>
+                <div class="bar"></div>
+            </section>
+
+            <section class="container grid cols-2">
+                <article class="card">
+                    <h2>Career goals</h2>
+                    <ul>
+                        <li>Graduate from the College of Computer Studies</li>
+                        <li>Become a skilled web or software developer</li>
+                        <li>Build apps that help real people</li>
+                    </ul>
+                    <h3 style="margin-top:18px">Skills I want to learn</h3>
+                    <ul>
+                        <li>JavaScript and modern web frameworks</li>
+                        <li>UI/UX design</li>
+                        <li>Communication and leadership</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h2>My roadmap</h2>
+                    <div class="timeline">
+                        <div class="item"><span class="when">Now</span>
+                            <h3>Learning the fundamentals</h3>
+                            <p>HTML, CSS, and programming basics.</p>
+                        </div>
+                        <div class="item"><span class="when">In a few years</span>
+                            <h3>College graduate</h3>
+                            <p>Diploma in hand, ready to work.</p>
+                        </div>
+                        <div class="item"><span class="when">Beyond</span>
+                            <h3>Working developer</h3>
+                            <p>Building projects I'm proud of.</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="container">
+                <h2>Bucket list <small style="font-size:.9rem;color:var(--muted)">(tick the ones I've done)</small></h2>
+                <ul class="bucket">
+                    <li><label><input type="checkbox" checked><span>Build my own personal website</span></label></li>
+                    <li><label><input type="checkbox"><span>Visit Japan</span></label></li>
+                    <li><label><input type="checkbox"><span>Watch a live professional basketball game</span></label></li>
+                    <li><label><input type="checkbox"><span>Run a 10K race</span></label></li>
+                    <li><label><input type="checkbox"><span>Launch my first real app</span></label></li>
+                </ul>
+                <!-- EDIT: add your own dreams -->
+            </section>
+
+            <section class="container">
+                <h2>Future me</h2>
+                <div class="future-self">
+                    <p>In ten years, I see myself as a confident developer who still makes time to run in the morning and shoot hoops on weekends. I want to be someone who builds useful things, supports my family, and keeps learning.</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- ============ PAGE: CONTACT ============ -->
+        <section class="page" id="contact">
+            <section class="page-title">
+                <h1>Contact Me</h1>
+                <p>Want to say hello, collaborate, or just talk games? Reach out.</p>
+                <div class="bar"></div>
+            </section>
+
+            <section class="container grid cols-2">
+                <article>
+                    <h2>Find me online</h2>
+                    <ul class="contact-links">
+                        <li><a href="mailto:kian.castillo@example.com">&#9993;&#65039; kian.castillo@example.com</a></li>
+                        <!-- EDIT: your school email -->
+                        <li><a href="https://www.facebook.com/profile.php?id=61597048498340" target="_blank" rel="noopener">&#128216; Facebook</a></li>
+                        <li><a href="https://www.instagram.com/kn.cstllo/" target="_blank" rel="noopener">&#128247; Instagram</a></li>
+                        <li><a href="https://github.com/kianoo67" target="_blank" rel="noopener">&#128187; GitHub</a></li>
+                    </ul>
+                    <p class="note">Replace the # links with your own profile URLs.</p>
+                </article>
+
+                <article class="card form-card">
+                    <h2>Send a message</h2>
+                    <form action="#" method="post">
+                        <div class="form-row"><label for="name">Name</label><input type="text" id="name" name="name" placeholder="Your name" required></div>
+                        <div class="form-row"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="you@example.com" required></div>
+                        <div class="form-row"><label for="subject">Subject</label>
+                            <select id="subject" name="subject">
+              <option>Just saying hi</option>
+              <option>Project collaboration</option>
+              <option>Game invite</option>
+              <option>Other</option>
+            </select>
+                        </div>
+                        <div class="form-row"><label for="message">Message</label><textarea id="message" name="message" placeholder="Write your message here..." required></textarea></div>
+                        <button type="submit" class="btn">Send Message</button>
+                        <p class="note">This form is for design demonstration only and does not send messages.</p>
+                    </form>
+                </article>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#hobbies">Hobbies</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#favorites">Favorites</a>
+            <a href="#dreams">Dreams</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p>&copy; 2026 Kian Castillo | My Personal Portfolio</p>
+    </footer>
+
+</body>
+
+</html>
